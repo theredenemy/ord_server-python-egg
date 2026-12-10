@@ -45,6 +45,7 @@ fi
 if [[ ! -z ${PY_PACKAGES} ]]; then
     pip install --no-cache-dir -U ${PY_PACKAGES}
 fi
+git submodule update --init --recursive
 # Replace Startup Variables
 MODIFIED_STARTUP=$(echo -e $(echo -e ${STARTUP} | sed -e 's/{{/${/g' -e 's/}}/}/g'))
 echo -e ":/home/container$ ${MODIFIED_STARTUP}"
